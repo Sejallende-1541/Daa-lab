@@ -1,0 +1,36 @@
+#include <limits.h> 
+#include <stdio.h>
+#define MAX 20
+int V,E;
+int graph[MAX][MAX];
+#define INFINITY 99999
+void dijkstra(int G[MAX][MAX],int n,int startnode) {
+	int distance[MAX], visited[MAX] = {0}, pred[MAX];
+
+    for (int i = 1; i <= n; i++) {
+        distance[i] = INFINITY;
+        pred[i] = -1;
+    }
+
+    distance[startnode] = 0;
+
+    for (int count = 1; count <= n - 1; count++) {
+        int min = INFINITY, u = -1;
+
+        for (int i = 1; i <= n; i++) {
+            if (!visited[i] && distance[i] <= min) {
+                min = distance[i];
+                u = i;
+            }
+        }
+
+        if (u == -1)
+            break; // Remaining vertices are unreachable
+
+        visited[u] = 1;
+
+        for (int v = 1; v <= n; v++) {
+            if (!visited[v] && G[u][v] && distance[u] + G[u][v] < distance[v]) {
+                distance[v] = distance[u] + G[u][v];
+                pred[v] = u;
+            }

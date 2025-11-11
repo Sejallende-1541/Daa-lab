@@ -1,0 +1,68 @@
+#include <stdio.h>
+                } else {
+                    edges[edgeCount].src = j;
+                    edges[edgeCount].dest = i;
+                }
+                edges[edgeCount].weight = cost[i][j];
+                edgeCount++;
+            }
+        }
+    }
+
+    // Sort edges
+    qsort(edges, edgeCount, sizeof(Edge), compareEdges);
+
+    int *parent = (int *)malloc(V * sizeof(int));
+    int *rank = (int *)calloc(V, sizeof(int));
+
+    for (int i = 0; i < V; i++)
+        parent[i] = i;
+
+    int mstEdges = 0, minCost = 0;
+
+    for (int i = 0; i < edgeCount && mstEdges < V - 1; i++) {
+        int u = edges[i].src;
+        int v = edges[i].dest;
+        int set_u = find(parent, u);
+        int set_v = find(parent, v);
+
+        if (set_u != set_v) {
+            printf("Edge %d:(%d, %d) cost:%d\n", mstEdges, u, v, edges[i].weight);
+            minCost += edges[i].weight;
+            unionSet(parent, rank, set_u, set_v);
+            mstEdges++;
+        }
+    }
+
+    printf("Minimum cost= %d\n", minCost);
+
+    free(edges);
+    free(parent);
+    free(rank);
+}
+
+
+
+
+int main() {
+    int V;
+    printf("No of vertices: ");
+    scanf("%d", &V);
+
+    int **cost = (int **)malloc(V * sizeof(int *));
+    for (int i = 0; i < V; i++)
+        cost[i] = (int *)malloc(V * sizeof(int));
+
+    printf("Adjacency matrix:\n");
+    for (int i = 0; i < V; i++)
+        for (int j = 0; j < V; j++)
+            scanf("%d", &cost[i][j]);
+
+    kruskalMST(cost, V);
+
+    for (int i = 0; i < V; i++)
+        free(cost[i]);
+    free(cost);
+
+    return 0;
+}

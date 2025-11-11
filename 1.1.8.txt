@@ -1,0 +1,36 @@
+#include <stdio.h>
+
+// Function to return the maximum of two integers
+int max(int a, int b) {
+    return (a > b) ? a : b;
+}
+
+// 0/1 Knapsack function using 1D DP array
+int knapsack(int N, int W, int val[], int wt[]) {
+    int dp[W + 1];
+    
+    // Initialize DP array with 0
+    for (int i = 0; i <= W; i++) {
+        dp[i] = 0;
+    }
+
+    // Process each item
+    for (int i = 0; i < N; i++) {
+        // Traverse weights from W down to wt[i]
+        for (int w = W; w >= wt[i]; w--) {
+            dp[w] = max(dp[w], dp[w - wt[i]] + val[i]);
+        }
+    }
+
+    return dp[W];
+}
+
+int main() {
+    int N, W;
+
+    // Read number of items
+    scanf("%d", &N);
+
+    int val[N], wt[N];
+
+    // Read values
